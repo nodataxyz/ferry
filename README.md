@@ -39,7 +39,7 @@ Install by cloning the repo and running `symlink`, which links `ferry` into
 `~/.ferry-prompt.sh` (see [Prompt indicator](#prompt-indicator)):
 
 ```sh
-git clone https://github.com/dixie6502/ferry.git
+git clone https://github.com/nodataxyz/ferry.git
 cd ferry && ./symlink
 ```
 
