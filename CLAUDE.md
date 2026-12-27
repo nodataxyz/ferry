@@ -13,5 +13,5 @@ sync with the code.
 Commit and push directly to `main` once all checks pass:
 
 - `tests/run`: every suite passes.
-- `shellcheck ferry ferry-prompt.sh symlink tests/run tests/*.sh`: no new findings.
+- `shellcheck ferry ferry-prompt.sh symlink tests/run tests/*.sh`: no findings.
 - `gitleaks git .`: no leaks.
