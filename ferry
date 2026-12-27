@@ -201,6 +201,7 @@ run_rclone_probe() {
 # into "cannot read the cloud"; and under --verbose, always.
 show_rclone_log() {   # <is failure: 0|1> <log>
     [ "$1" = 1 ] || [ "$VERBOSE" = 1 ] || return 0
+    # shellcheck disable=SC2001  # edits every line; ${var//} cannot anchor per line
     if [ -n "$2" ]; then sed "s/^/$PROG: rclone: /" <<<"$2" >&2; fi
 }
 
@@ -418,7 +419,7 @@ escape_find_glob() {
     local s=$1 out='' i c
     for (( i = 0; i < ${#s}; i++ )); do
         c=${s:i:1}
-        case $c in '\'|'['|']'|'*'|'?') out+='\' ;; esac
+        case $c in \\|'['|']'|'*'|'?') out+=\\ ;; esac
         out+=$c
     done
     printf '%s' "$out"
@@ -489,10 +490,12 @@ load_ignore() {   # <unit dir> [<remote>]
     UNIT_EXCLUDE=("${XFER_EXCLUDE[@]}")
     UNIT_PRUNE=("${FIND_PRUNE[@]}")
     if [ -n "$ROOT" ] && [ -f "$ROOT/$IGNORE_FILE" ]; then
+        # shellcheck disable=SC2094  # the first argument only names the file in errors
         compile_ignore "$ROOT/$IGNORE_FILE" "$dir" < "$ROOT/$IGNORE_FILE"
     fi
     unit_rules=$dir/$IGNORE_FILE
     if [ -f "$unit_rules" ]; then
+        # shellcheck disable=SC2094  # the first argument only names the file in errors
         compile_ignore "$unit_rules" "$dir" < "$unit_rules"
     elif [ -n "$remote_path" ]; then
         # rclone answers 3 for a missing file and for a missing prefix alike.
@@ -634,7 +637,7 @@ read_hashes() {   # <map name>
     while IFS= read -r line; do
         case $line in ''|' '*) continue ;; esac
         split_hashsum_line "$line"
-        # shellcheck disable=SC2004  # an associative map behind a nameref
+        # shellcheck disable=SC2004,SC2034  # an associative map behind a nameref
         [ -z "$line_hash" ] || into[$line_path]=$line_hash
     done
 }
@@ -658,6 +661,7 @@ list_side() {   # <local|remote> <dir or remote>
                     sort -t' ' -k2 <<<"$output"
                 else
                     output=$(remote_listing "$2") || return 1
+                    # shellcheck disable=SC2001  # edits every line; ${var//} cannot anchor per line
                     [ -z "$output" ] || sed 's/^[^;]*;/ /' <<<"$output" | sort -t' ' -k2
                 fi ;;
     esac
@@ -684,7 +688,7 @@ read_manifest() {   # <file> <hash type var> <membership map> <ancestor map>
             esac
         fi
         [ -n "$line" ] || continue
-        # shellcheck disable=SC2004  # associative maps behind namerefs
+        # shellcheck disable=SC2004,SC2034  # associative maps behind namerefs
         if [ "$v2" = 1 ]; then synced_out[${line#* }]=1; ancestor_out[${line#* }]=${line%% *}
         else synced_out[$line]=1; fi
     done < "$1"

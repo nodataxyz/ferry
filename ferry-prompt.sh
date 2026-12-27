@@ -54,7 +54,7 @@ __ferry_ps1_escape() {
     local s=$1 out='' i c
     for (( i = 0; i < ${#s}; i++ )); do
         c=${s:i:1}
-        case $c in '\'|'['|']'|'*'|'?') out+='\' ;; esac
+        case $c in \\|'['|']'|'*'|'?') out+=\\ ;; esac
         out+=$c
     done
     printf '%s' "$out"

@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # Shared harness for the ferry test suites; each suite sets SUITE_TMP (its
 # scratch subdir under tmp/) and sources this file.
 #
@@ -6,7 +7,8 @@
 # way to reach the user's configured remotes. XDG_CACHE_HOME is redirected
 # into the sandbox so the real ~/.cache/ferry is untouched.
 
-readonly REPO=$(cd "$(dirname "$0")/.." && pwd -P)
+REPO=$(cd "$(dirname "$0")/.." && pwd -P)
+readonly REPO
 readonly FERRY=$REPO/ferry
 readonly SANDBOX=$REPO/tmp/$SUITE_TMP
 readonly WORK=$SANDBOX/work
@@ -30,6 +32,7 @@ ferry() { (cd "$WORK" && "$FERRY" "$@"); }
 # re-encoding it here.
 state_of() {
     local key
+    # shellcheck source=/dev/null
     key=$(source "$FERRY"; state_key ":local:$CLOUD")
     printf '%s/ferry/%s%s' "$XDG_CACHE_HOME" "$key" "${1:+/$1}"
 }

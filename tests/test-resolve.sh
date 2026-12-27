@@ -10,7 +10,7 @@
 
 set -uo pipefail
 
-SUITE_TMP=tr
+SUITE_TMP='tr'
 # shellcheck source=tests/common.sh
 source "$(dirname "$0")/common.sh"
 

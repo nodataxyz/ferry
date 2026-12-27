@@ -288,10 +288,10 @@ printf '\n== a side that cannot be listed fails the sync point ==\n'
 # on its own. A failed listing must not quietly become an empty ancestor set.
 # shellcheck source=/dev/null
 ( source "$FERRY"
-  list_side remote ":local:$SANDBOX/definitely-not-here" >/dev/null 2>&1
-  [ $? -ne 0 ] ) && r=ok || r=broken
+  ! list_side remote ":local:$SANDBOX/definitely-not-here" >/dev/null 2>&1 ) && r=ok || r=broken
 check 'unlistable remote returns non-zero' 'ok' "$r"
-( source "$FERRY"; list_side local "$SANDBOX/definitely-not-here" >/dev/null 2>&1; [ $? -ne 0 ] ) \
+# shellcheck source=/dev/null
+( source "$FERRY"; ! list_side local "$SANDBOX/definitely-not-here" >/dev/null 2>&1 ) \
     && r=ok || r=broken
 check 'unlistable local returns non-zero' 'ok' "$r"
 
